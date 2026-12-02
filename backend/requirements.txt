@@ -1,0 +1,27 @@
+# Smart Attendance System — Python Dependencies
+
+# ── Web Framework & Serverless ───────────────────────
+fastapi>=0.135.0
+starlette>=0.46.0
+uvicorn[standard]==0.30.6
+python-multipart==0.0.9
+websockets>=12.0
+pydantic-settings==2.5.2
+mangum>=0.18.0
+
+# ── Security & Auth ──────────────────────────────────
+PyJWT>=2.9.0
+bcrypt>=4.2.0
+
+# ── Firebase ─────────────────────────────────────────
+firebase-admin==6.5.0
+
+# ── AI / Face Recognition ────────────────────────────
+insightface==1.0.1
+onnxruntime==1.19.2
+opencv-python-headless==4.10.0.84
+numpy>=1.26.4
+
+# ── Utilities ────────────────────────────────────────
+python-dotenv==1.0.1
+Pillow==10.4.0

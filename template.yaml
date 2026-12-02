@@ -1,0 +1,130 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  Smart Attendance System — Serverless Backend (AWS Lambda Container + API Gateway HTTP API)
+
+Parameters:
+  FrontendOrigin:
+    Type: String
+    Default: https://smart-attendance.vercel.app
+    Description: Production Vercel frontend URL for strict CORS enforcement
+  JwtSecretKey:
+    Type: String
+    NoEcho: true
+    MinLength: 32
+    Description: Strong HS256 JWT signing key (>= 32 characters)
+  FirebaseCredentialsJson:
+    Type: String
+    NoEcho: true
+    Description: Base64-encoded or raw Firebase serviceAccountKey.json content
+  FirebaseStorageBucket:
+    Type: String
+    Default: smart-attendance-system-fd24c.firebasestorage.app
+
+Globals:
+  Function:
+    Timeout: 60
+    MemorySize: 3008
+    EphemeralStorage:
+      Size: 1024
+
+Resources:
+  AttendanceAssetsBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+
+  SmartAttendanceHttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      StageName: $default
+      CorsConfiguration:
+        AllowOrigins:
+          - !Ref FrontendOrigin
+        AllowMethods:
+          - GET
+          - POST
+          - PUT
+          - PATCH
+          - DELETE
+          - OPTIONS
+        AllowHeaders:
+          - Authorization
+          - Content-Type
+          - X-Request-ID
+        ExposeHeaders:
+          - X-Request-ID
+          - Content-Disposition
+        AllowCredentials: true
+        MaxAge: 600
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 50
+        ThrottlingRateLimit: 25
+
+  SmartAttendanceFunction:
+    Type: AWS::Serverless::Function
+    Metadata:
+      DockerTag: latest
+      DockerContext: .
+      Dockerfile: Dockerfile.lambda
+    Properties:
+      PackageType: Image
+      Architectures:
+        - x86_64
+      Environment:
+        Variables:
+          APP_ENV: production
+          DEBUG: 'false'
+          STORAGE_BACKEND: firestore
+          CAMERA_MODE: browser
+          PRELOAD_AI_ON_STARTUP: 'false'
+          ENABLE_FILE_LOGGING: 'false'
+          INSIGHTFACE_HOME: /opt/insightface
+          INSIGHTFACE_MODEL: buffalo_sc
+          JWT_SECRET_KEY: !Ref JwtSecretKey
+          FIREBASE_CREDENTIALS_JSON: !Ref FirebaseCredentialsJson
+          FIREBASE_STORAGE_BUCKET: !Ref FirebaseStorageBucket
+          S3_BUCKET_NAME: !Ref AttendanceAssetsBucket
+          CORS_ORIGINS: !Ref FrontendOrigin
+          RATE_LIMIT_ENABLED: 'true'
+      Policies:
+        - S3CrudPolicy:
+            BucketName: !Ref AttendanceAssetsBucket
+      Events:
+        ApiProxy:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref SmartAttendanceHttpApi
+            Path: /{proxy+}
+            Method: ANY
+        RootProxy:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref SmartAttendanceHttpApi
+            Path: /
+            Method: ANY
+        WarmupSchedule:
+          Type: Schedule
+          Properties:
+            Schedule: rate(5 minutes)
+            Input: '{"source": "aws.events", "warmup": true}'
+
+Outputs:
+  ApiEndpoint:
+    Description: Base URL for Vercel VITE_API_BASE_URL (append /api)
+    Value: !Sub 'https://${SmartAttendanceHttpApi}.execute-api.${AWS::Region}.amazonaws.com'
+  ApiBaseUrlForVercel:
+    Description: Exact value to paste into Vercel VITE_API_BASE_URL
+    Value: !Sub 'https://${SmartAttendanceHttpApi}.execute-api.${AWS::Region}.amazonaws.com/api'
+  AssetsBucketName:
+    Description: Private S3 bucket for student face datasets/embeddings
+    Value: !Ref AttendanceAssetsBucket
+

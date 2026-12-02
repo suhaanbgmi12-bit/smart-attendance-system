@@ -1,0 +1,360 @@
+{
+  "admins": {
+    "admin": {
+      "uid": "admin",
+      "registrationNumber": "admin",
+      "name": "System Administrator",
+      "role": "admin",
+      "passwordHash": "$2b$12$z8H2XzNI8K1rT5SWfVzfduZpXg/tqPOeIPKAqqnFSjJeyTEKeJ6CW"
+    }
+  },
+  "professors": {
+    "12345": {
+      "uid": "12345",
+      "registrationNumber": "12345",
+      "name": "Ritesh Pawar",
+      "department": "Engineering",
+      "email": "12345@faculty.school.com",
+      "role": "teacher",
+      "assignedClasses": 20,
+      "completedClasses": 3,
+      "passwordHash": "$2b$12$sxf4SccBYjwgLs5J/u1k4ekV5nOFlSGccjfmX1kYntEyd3w.CBwTG"
+    }
+  },
+  "students": {
+    "12407347": {
+      "uid": "student_12407347",
+      "registrationNumber": "12407347",
+      "name": "Aman Chaurasiya",
+      "branch": "Engineering",
+      "semester": "5th",
+      "email": "12407347@school.com",
+      "role": "student",
+      "hasEmbedding": true,
+      "passwordHash": "$2b$12$yRcoUhwlmZqJ3yLkpLEG8uty.e6LT3A0OTiyqDjYn0ZlWXy5/8AOe"
+    },
+    "12401883": {
+      "uid": "student_12401883",
+      "registrationNumber": "12401883",
+      "name": "Chandni Singh",
+      "branch": "Engineering",
+      "semester": "5th",
+      "email": "12401883@school.com",
+      "role": "student",
+      "hasEmbedding": true,
+      "passwordHash": "$2b$12$Pq3NEqmK7tDjnoE4VBfkcOZovJWqVcq6wLfhwFHPuhrbgt0iqw3Mi"
+    },
+    "12406752": {
+      "uid": "student_12406752",
+      "registrationNumber": "12406752",
+      "name": "Suhaan Mittal",
+      "branch": "Engineering",
+      "semester": "5th",
+      "email": "12406752@school.com",
+      "role": "student",
+      "hasEmbedding": true,
+      "passwordHash": "$2b$12$/Jo/DLwwPUrqDtBwPNKUPeyetoOyZCkBKimuHA9w1kAM.HrAcIqwi"
+    }
+  },
+  "subjects": {
+    "IOT301": {
+      "subjectId": "IOT301",
+      "subjectName": "Internet of Things & Embedded Systems",
+      "teacherId": "12345",
+      "code": "IOT301"
+    }
+  },
+  "sessions": [
+    {
+      "sessionId": "session_20261202_063329_d750a6",
+      "subjectId": "IOT301",
+      "subjectName": "Internet of Things & Embedded Systems",
+      "topic": "",
+      "teacherId": "12345",
+      "startTime": "2026-12-02T06:33:29.088824+00:00",
+      "endTime": "2026-12-02T06:34:59.121645+00:00",
+      "expiresAt": "2026-12-02T06:38:29.088824+00:00",
+      "durationMinutes": 5,
+      "status": "completed",
+      "markedCount": 1,
+      "submittedAt": "2026-12-02T06:34:59.121645+00:00"
+    },
+    {
+      "sessionId": "session_20261112_090138_0179e3",
+      "subjectId": "IOT301",
+      "teacherId": "12345",
+      "startTime": "2026-11-12T09:01:38.983152+00:00",
+      "endTime": "2026-11-12T09:01:54.074101+00:00",
+      "expiresAt": "2026-11-12T09:06:38.983152+00:00",
+      "durationMinutes": 5,
+      "status": "stopped",
+      "markedCount": 1
+    },
+    {
+      "sessionId": "session_20261112_081113_554a84",
+      "subjectId": "IOT301",
+      "teacherId": "12345",
+      "startTime": "2026-11-12T08:11:13.126842+00:00",
+      "endTime": "2026-11-12T08:11:38.970607+00:00",
+      "expiresAt": "2026-11-12T08:16:13.126842+00:00",
+      "durationMinutes": 5,
+      "status": "stopped",
+      "markedCount": 1
+    },
+    {
+      "sessionId": "session_20260925_130128_c61e89",
+      "subjectId": "IOT301",
+      "teacherId": "12345",
+      "startTime": "2026-09-25T13:01:28.934261",
+      "endTime": "2026-09-25T13:06:28.934261+00:00",
+      "status": "expired"
+    },
+    {
+      "sessionId": "session_20260924_155930_19f054",
+      "subjectId": "IOT301",
+      "teacherId": "12345",
+      "startTime": "2026-09-24T15:59:30.888026",
+      "endTime": "2026-09-24T15:59:30.888026",
+      "status": "completed",
+      "markedCount": 3
+    },
+    {
+      "sessionId": "session_20260924_155912_528540",
+      "subjectId": "IOT301",
+      "teacherId": "12345",
+      "startTime": "2026-09-24T15:59:12.072782",
+      "endTime": "2026-09-24T16:04:12.072782",
+      "status": "stopped",
+      "markedCount": 3
+    },
+    {
+      "sessionId": "session_20260924_155809_e7b9fb",
+      "subjectId": "IOT301",
+      "teacherId": "12345",
+      "startTime": "2026-09-24T15:58:09.892778",
+      "endTime": "2026-09-24T16:03:09.892778",
+      "status": "stopped",
+      "markedCount": 1
+    },
+    {
+      "sessionId": "session_20260920_204527_f4fbf9",
+      "subjectId": "IOT301",
+      "teacherId": "12345",
+      "startTime": "2026-09-20T20:45:27.048081",
+      "endTime": "2026-09-20T20:45:27.048081",
+      "status": "completed",
+      "markedCount": 1
+    },
+    {
+      "sessionId": "session_20260920_204454_615d5c",
+      "subjectId": "IOT301",
+      "teacherId": "12345",
+      "startTime": "2026-09-20T20:44:54.494916",
+      "endTime": "2026-09-20T20:49:54.494916",
+      "status": "stopped",
+      "markedCount": 1
+    }
+  ],
+  "attendance": [
+    {
+      "studentId": "12406752",
+      "studentName": "Suhaan Mittal",
+      "subjectId": "IOT301",
+      "sessionId": "session_20261202_063329_d750a6",
+      "date": "2026-12-02",
+      "time": "06:33:37",
+      "status": "present",
+      "confidence": 0.7151,
+      "markedBy": "submit:12345",
+      "id": "att_session_20261202_063329_d750a6_12406752"
+    },
+    {
+      "studentId": "12407347",
+      "studentName": "Aman Chaurasiya",
+      "subjectId": "IOT301",
+      "sessionId": "session_20261112_090138_0179e3",
+      "date": "2026-11-12",
+      "time": "09:01:53",
+      "status": "present",
+      "confidence": 0.4831,
+      "markedBy": "face_recognition",
+      "id": "att_session_20261112_090138_0179e3_12407347"
+    },
+    {
+      "studentId": "12407347",
+      "studentName": "Aman Chaurasiya",
+      "subjectId": "IOT301",
+      "sessionId": "session_20261112_081113_554a84",
+      "date": "2026-11-12",
+      "time": "08:12:01",
+      "status": "present",
+      "confidence": 0.6826,
+      "markedBy": "face_recognition",
+      "id": "att_session_20261112_081113_554a84_12407347"
+    },
+    {
+      "studentId": "12407347",
+      "studentName": "Aman Chaurasiya",
+      "subjectId": "IOT301",
+      "sessionId": "session_20260925_130128_c61e89",
+      "date": "2026-09-25",
+      "time": "13:01:30",
+      "status": "present",
+      "confidence": 0.7479,
+      "id": "att_12407347_1790341290"
+    },
+    {
+      "id": "att_12407347_session_20260924_155930_19f054",
+      "studentId": "12407347",
+      "studentName": "Aman Chaurasiya",
+      "subjectId": "IOT301",
+      "sessionId": "session_20260924_155930_19f054",
+      "date": "2026-09-24",
+      "time": "15:59:12",
+      "status": "present",
+      "confidence": 0.654
+    },
+    {
+      "id": "att_12401883_session_20260924_155930_19f054",
+      "studentId": "12401883",
+      "studentName": "Chandni Singh",
+      "subjectId": "IOT301",
+      "sessionId": "session_20260924_155930_19f054",
+      "date": "2026-09-24",
+      "time": "15:59:14",
+      "status": "present",
+      "confidence": 0.5062
+    },
+    {
+      "id": "att_12406752_session_20260924_155930_19f054",
+      "studentId": "12406752",
+      "studentName": "Suhaan Mittal",
+      "subjectId": "IOT301",
+      "sessionId": "session_20260924_155930_19f054",
+      "date": "2026-09-24",
+      "time": "15:59:23",
+      "status": "present",
+      "confidence": 0.5338
+    },
+    {
+      "studentId": "12406752",
+      "studentName": "Suhaan Mittal",
+      "subjectId": "IOT301",
+      "sessionId": "session_20260924_155912_528540",
+      "date": "2026-09-24",
+      "time": "15:59:23",
+      "status": "present",
+      "confidence": 0.5338,
+      "id": "att_12406752_1790245763"
+    },
+    {
+      "studentId": "12401883",
+      "studentName": "Chandni Singh",
+      "subjectId": "IOT301",
+      "sessionId": "session_20260924_155912_528540",
+      "date": "2026-09-24",
+      "time": "15:59:14",
+      "status": "present",
+      "confidence": 0.5062,
+      "id": "att_12401883_1790245754"
+    },
+    {
+      "studentId": "12407347",
+      "studentName": "Aman Chaurasiya",
+      "subjectId": "IOT301",
+      "sessionId": "session_20260924_155912_528540",
+      "date": "2026-09-24",
+      "time": "15:59:12",
+      "status": "present",
+      "confidence": 0.654,
+      "id": "att_12407347_1790245752"
+    },
+    {
+      "studentId": "12407347",
+      "studentName": "Aman Chaurasiya",
+      "subjectId": "IOT301",
+      "sessionId": "session_20260924_155809_e7b9fb",
+      "date": "2026-09-24",
+      "time": "15:58:35",
+      "status": "present",
+      "confidence": 0.6245,
+      "id": "att_12407347_1790245715"
+    },
+    {
+      "id": "att_12407347_session_20260920_204527_f4fbf9",
+      "studentId": "12407347",
+      "studentName": "Aman Chaurasiya",
+      "subjectId": "IOT301",
+      "sessionId": "session_20260920_204527_f4fbf9",
+      "date": "2026-09-20",
+      "time": "20:45:02",
+      "status": "present",
+      "confidence": 0.501
+    },
+    {
+      "studentId": "12407347",
+      "studentName": "Aman Chaurasiya",
+      "subjectId": "IOT301",
+      "sessionId": "session_20260920_204454_615d5c",
+      "date": "2026-09-20",
+      "time": "20:45:02",
+      "status": "present",
+      "confidence": 0.501,
+      "id": "att_12407347_1789917302"
+    }
+  ],
+  "users": {
+    "admin": {
+      "uid": "admin",
+      "registrationNumber": "admin",
+      "name": "System Administrator",
+      "role": "admin",
+      "passwordHash": "$2b$12$z8H2XzNI8K1rT5SWfVzfduZpXg/tqPOeIPKAqqnFSjJeyTEKeJ6CW"
+    },
+    "12345": {
+      "uid": "12345",
+      "registrationNumber": "12345",
+      "name": "Ritesh Pawar",
+      "department": "Engineering",
+      "email": "12345@faculty.school.com",
+      "role": "teacher",
+      "assignedClasses": 20,
+      "completedClasses": 3,
+      "passwordHash": "$2b$12$sxf4SccBYjwgLs5J/u1k4ekV5nOFlSGccjfmX1kYntEyd3w.CBwTG"
+    },
+    "12407347": {
+      "uid": "student_12407347",
+      "registrationNumber": "12407347",
+      "name": "Aman Chaurasiya",
+      "branch": "Engineering",
+      "semester": "5th",
+      "email": "12407347@school.com",
+      "role": "student",
+      "hasEmbedding": true,
+      "passwordHash": "$2b$12$yRcoUhwlmZqJ3yLkpLEG8uty.e6LT3A0OTiyqDjYn0ZlWXy5/8AOe"
+    },
+    "12401883": {
+      "uid": "student_12401883",
+      "registrationNumber": "12401883",
+      "name": "Chandni Singh",
+      "branch": "Engineering",
+      "semester": "5th",
+      "email": "12401883@school.com",
+      "role": "student",
+      "hasEmbedding": true,
+      "passwordHash": "$2b$12$Pq3NEqmK7tDjnoE4VBfkcOZovJWqVcq6wLfhwFHPuhrbgt0iqw3Mi"
+    },
+    "12406752": {
+      "uid": "student_12406752",
+      "registrationNumber": "12406752",
+      "name": "Suhaan Mittal",
+      "branch": "Engineering",
+      "semester": "5th",
+      "email": "12406752@school.com",
+      "role": "student",
+      "hasEmbedding": true,
+      "passwordHash": "$2b$12$/Jo/DLwwPUrqDtBwPNKUPeyetoOyZCkBKimuHA9w1kAM.HrAcIqwi"
+    }
+  },
+  "embeddings": {}
+}

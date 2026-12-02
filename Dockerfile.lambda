@@ -1,0 +1,29 @@
+# AWS Lambda Container Image for Smart Attendance System (API + InsightFace AI)
+FROM public.ecr.aws/lambda/python:3.12
+
+# System libs required for InsightFace / ONNX Runtime / OpenCV
+RUN dnf install -y gcc gcc-c++ libgomp mesa-libGL glib2 && dnf clean all
+
+# Install Python dependencies into Lambda task root
+COPY backend/requirements.txt ${LAMBDA_TASK_ROOT}/backend/requirements.txt
+RUN pip install --no-cache-dir --upgrade pip && \
+    pip install --no-cache-dir -r ${LAMBDA_TASK_ROOT}/backend/requirements.txt
+
+# Pre-bake InsightFace model into read-only /opt/insightface to prevent cold-start downloads
+ENV INSIGHTFACE_HOME=/opt/insightface
+RUN mkdir -p /opt/insightface && \
+    python -c "from insightface.app import FaceAnalysis; app = FaceAnalysis(name='buffalo_sc', root='/opt/insightface', providers=['CPUExecutionProvider']); app.prepare(ctx_id=-1, det_size=(640, 640))"
+
+# Copy backend, recognition package, and seed embeddings
+COPY backend/ ${LAMBDA_TASK_ROOT}/backend/
+COPY recognition/ ${LAMBDA_TASK_ROOT}/recognition/
+COPY embeddings/ ${LAMBDA_TASK_ROOT}/embeddings/
+
+ENV APP_ENV=production \
+    CAMERA_MODE=browser \
+    PRELOAD_AI_ON_STARTUP=false \
+    ENABLE_FILE_LOGGING=false \
+    PYTHONPATH=${LAMBDA_TASK_ROOT}
+
+CMD ["backend.lambda_handler.handler"]
+

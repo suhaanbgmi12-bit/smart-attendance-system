@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+env/
+
+# Node / frontend build artifacts
+frontend/node_modules/
+frontend/.env
+# Keep frontend/dist — it's built inside Docker
+
+# Environment files (secrets should never go in image)
+backend/.env
+serviceAccountKey.json
+*.key
+*.pem
+
+# Logs (use mounted volumes instead)
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Git
+.git/
+.gitignore
